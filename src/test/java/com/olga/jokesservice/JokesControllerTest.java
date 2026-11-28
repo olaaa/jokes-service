@@ -38,7 +38,7 @@ class JokesControllerTest {
     void countAbove100_returns400WithMessageFromTask() throws Exception {
         mockMvc.perform(get("/jokes").param("count", "101"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.detail").value("За один раз можно получить не более 100 шуток"));
+                .andExpect(jsonPath("$.detail").value("Количество шуток должно быть не больше 100"));
         verify(jokesService, never()).fetch(anyInt());
     }
 

@@ -54,7 +54,7 @@ public class JokesService {
             // сколько необрботанных осталось
             int batchSize = Math.min(BATCH_SIZE, count - startBatchIndex);
             List<Optional<Joke>> batchResults = executeBatch(batchSize);
-            if (batchResults.isEmpty()) {
+            if (batchResults.stream().allMatch(Optional::isEmpty)) {
                 break;
             }
             optionals.addAll(batchResults);
