@@ -78,10 +78,13 @@ class JokesServiceTest extends AbstractJokesServiceTest {
         /* Ответ через 3 с при таймауте чтения 2 с: каждая из 3 попыток обрывается, тест идёт около 6,6 с */
         jokeApiStubs.jokeWithDelay(Duration.ofSeconds(3));
 
+        long startNanos = System.nanoTime();
         List<Joke> receivedJokes = jokesService.fetch(1);
-
+        Duration duration = Duration.ofNanos(System.nanoTime() - startNanos);
         assertThat(receivedJokes).isEmpty();
         assertThat(jokeApiStubs.requestCount()).isEqualTo(3);
+        System.out.println(duration);
+        assertThat(duration).isGreaterThanOrEqualTo(Duration.ofMillis(6600));
     }
 
     @Test
