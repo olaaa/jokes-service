@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -16,9 +17,10 @@ import java.util.List;
 public class JokesController {
     JokesService jokesService;
 
+    @GetMapping("/jokes")
     public ResponseEntity<JokesResponse> getJokes(@RequestParam(defaultValue = "5") int count) {
         if (count < 1) {
-            return badRequest("Количиство шуток должно быть не меньше 1");
+            return badRequest("Количество шуток должно быть не меньше 1");
         }
 
         if (count > 100) {
@@ -27,7 +29,7 @@ public class JokesController {
 
         List<Joke> fetchedJokes = jokesService.fetch(count);
         if (fetchedJokes.isEmpty()) {
-            ResponseEntity.of(ProblemDetail.forStatus(HttpStatus.BAD_GATEWAY)).build();
+            return ResponseEntity.of(ProblemDetail.forStatus(HttpStatus.BAD_GATEWAY)).build();
         }
         return ResponseEntity.ok(new JokesResponse(count, fetchedJokes.size(), fetchedJokes));
     }

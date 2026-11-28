@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/random_joke"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "type": "general",
+      "setup": "What did the fish say when it hit the wall?",
+      "punchline": "Dam.",
+      "id": 1
+    }
+  }
+}

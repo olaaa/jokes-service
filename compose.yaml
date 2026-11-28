@@ -1,0 +1,10 @@
+# WireMock вместо API шуток из условия: отвечает на /random_joke на порту 8089,
+# как в application.yaml (jokes.api.base-url). Заглушки — в wiremock/mappings.
+# Запуск: docker compose up -d, остановка: docker compose down.
+services:
+  wiremock:
+    image: wiremock/wiremock:3.13.2
+    ports:
+      - "8089:8080"
+    volumes:
+      - ./wiremock:/home/wiremock
