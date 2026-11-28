@@ -15,7 +15,11 @@ import java.util.List;
 
 @RestController
 public class JokesController {
-    JokesService jokesService;
+    final JokesService jokesService;
+
+    public JokesController(JokesService jokesService) {
+        this.jokesService = jokesService;
+    }
 
     @GetMapping("/jokes")
     public ResponseEntity<JokesResponse> getJokes(@RequestParam(defaultValue = "5") int count) {
