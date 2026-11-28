@@ -36,8 +36,8 @@ public final class JokeApiStubs {
         add("""
                 {"request": {"method": "GET", "urlPath": "/random_joke"},
                  "response": {"status": 200, "fixedDelayMilliseconds": %d,
-                              "headers": {"Content-Type": "application/json"}, "body": %s}}"""
-                .formatted(responseDelay.toMillis(), quoted(JOKE_JSON)));
+                              "headers": {"Content-Type": "application/json"}, "jsonBody": %s}}"""
+                .formatted(responseDelay.toMillis(), JOKE_JSON));
     }
 
     public void serviceUnavailable() {
@@ -55,8 +55,8 @@ public final class JokeApiStubs {
         add("""
                 {"scenarioName": "retry", "requiredScenarioState": "recovered",
                  "request": {"method": "GET", "urlPath": "/random_joke"},
-                 "response": {"status": 200, "headers": {"Content-Type": "application/json"}, "body": %s}}"""
-                .formatted(quoted(JOKE_JSON)));
+                 "response": {"status": 200, "headers": {"Content-Type": "application/json"}, "jsonBody": %s}}"""
+                .formatted(JOKE_JSON));
     }
 
     /* Сколько запросов на /random_joke получил WireMock с последнего сброса */
@@ -78,10 +78,5 @@ public final class JokeApiStubs {
                 .body(mappingJson)
                 .retrieve()
                 .toBodilessEntity();
-    }
-
-    /* Тело ответа в заглушке передаётся JSON-строкой */
-    private static String quoted(String json) {
-        return "\"" + json.replace("\"", "\\\"") + "\"";
     }
 }
