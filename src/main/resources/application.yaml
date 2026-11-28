@@ -1,3 +1,12 @@
 spring:
   application:
     name: jokes-service
+
+jokes:
+  api:
+    base-url: http://localhost:8089
+    connect-timeout: 1s
+    read-timeout: 2s
+  retry:
+    max-attempts: 3
+    first-pause: 200ms
